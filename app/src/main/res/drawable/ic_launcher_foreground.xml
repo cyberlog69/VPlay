@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Concept 03 "Film-Play Ring": all art lives in the 66dp adaptive-icon safe circle. -->
+    <group
+        android:scaleX="0.0855"
+        android:scaleY="0.0855"
+        android:translateX="10.23"
+        android:translateY="10.23">
+
+        <!-- Unfilled part of the progress ring -->
+        <path
+            android:pathData="M512,512 m-372,0 a372,372 0 1,1 744,0 a372,372 0 1,1 -744,0"
+            android:fillColor="#00000000"
+            android:strokeColor="#153A44"
+            android:strokeWidth="26" />
+
+        <!-- Soft halo behind the play mark (layered translucent strokes stand in for blur) -->
+        <path
+            android:pathData="M382,352 L382,672 L716,512 Z"
+            android:fillColor="#2DD4BF"
+            android:fillAlpha="0.06"
+            android:strokeColor="#2DD4BF"
+            android:strokeAlpha="0.06"
+            android:strokeWidth="150"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M382,352 L382,672 L716,512 Z"
+            android:fillColor="#2DD4BF"
+            android:fillAlpha="0.10"
+            android:strokeColor="#2DD4BF"
+            android:strokeAlpha="0.10"
+            android:strokeWidth="96"
+            android:strokeLineJoin="round" />
+
+        <!-- Progress arc (252 degrees, clockwise from the top) -->
+        <path
+            android:pathData="M512,140 A372,372 0 1,1 158.2,626.9"
+            android:fillColor="#00000000"
+            android:strokeWidth="28"
+            android:strokeLineCap="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="360"
+                    android:startY="100"
+                    android:endX="780"
+                    android:endY="900"
+                    android:startColor="#5EEAD4"
+                    android:centerColor="#2DD4BF"
+                    android:endColor="#38BDF8" />
+            </aapt:attr>
+        </path>
+
+        <!-- Amber cue dot -->
+        <path
+            android:pathData="M780,222 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0 Z"
+            android:fillColor="#FBBF24" />
+
+        <!-- Play triangle (rounded, 64-unit stroke expanded) with film perforations -->
+        <path
+            android:pathData="M350,672 L350,352 A32,32 0 0,1 395.8,323.1 L729.8,483.1 A32,32 0 0,1 729.8,540.9 L395.8,700.9 A32,32 0 0,0 350,672 Z M452,397 a23,23 0 1,0 0,46 a23,23 0 1,0 0,-46 Z M452,489 a23,23 0 1,0 0,46 a23,23 0 1,0 0,-46 Z M452,581 a23,23 0 1,0 0,46 a23,23 0 1,0 0,-46 Z"
+            android:fillType="evenOdd">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="360"
+                    android:startY="340"
+                    android:endX="720"
+                    android:endY="660"
+                    android:startColor="#5EEAD4"
+                    android:centerColor="#2DD4BF"
+                    android:endColor="#38BDF8" />
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

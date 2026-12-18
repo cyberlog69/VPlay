@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VPlay adaptive icon preview — Film-Play Ring</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0a0f18; color: #F1F5F9; font-family: "Segoe UI", Arial, sans-serif; padding: 40px 48px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h1 span { color: #5EEAD4; }
+  .sub { color: #9FB0C7; margin-bottom: 30px; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; }
+  .card { background: #0d1422; border: 1px solid #1f2b41; border-radius: 24px; padding: 22px; width: 300px; text-align: center; }
+  .card h2 { font-size: 15px; font-weight: 600; color: #9FB0C7; margin: 16px 0 0; }
+  .stage { width: 240px; height: 240px; margin: 0 auto; display: grid; place-items: center; border-radius: 28px; background: radial-gradient(circle at 30% 20%, #23344e, #0c1320); }
+  .mask { width: 210px; height: 210px; overflow: hidden; position: relative; }
+  .mask.circle { border-radius: 50%; }
+  .mask.squircle { border-radius: 62px; }
+  .mask.square { border-radius: 46px; }
+  svg.full { width: 100%; height: 100%; display: block; }
+  .sizes { display: flex; align-items: flex-end; gap: 18px; justify-content: center; margin-top: 26px; }
+  .sizes .box { overflow: hidden; border-radius: 50%; }
+  .sizes svg { width: 100%; height: 100%; display: block; }
+  .themed { border-radius: 50%; background: #A4CFC9; }
+  .note { color: #6B7C93; font-size: 13px; margin-top: 26px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <h1><span>VPlay</span> — adaptive launcher icon (Concept 3 · Film-Play Ring)</h1>
+  <div class="sub">Vector layers built from the approved concept · 108dp layers · 66dp safe circle · dark radial background · mint→sky arc &amp; play mark · amber cue dot</div>
+
+  <div class="row">
+    <div class="card">
+      <div class="stage"><div class="mask circle"><div class="icon" data-mono="false"></div></div></div>
+      <h2>Circle mask (Pixel / most launchers)</h2>
+      <div class="sizes">
+        <div class="box" style="width:56px;height:56px"><div class="icon" data-mono="false" style="width:100%;height:100%"></div></div>
+        <div class="box" style="width:40px;height:40px"><div class="icon" data-mono="false" style="width:100%;height:100%"></div></div>
+        <div class="box" style="width:28px;height:28px"><div class="icon" data-mono="false" style="width:100%;height:100%"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="stage"><div class="mask squircle"><div class="icon" data-mono="false"></div></div></div>
+      <h2>Squircle mask (Samsung / vivo / MIUI)</h2>
+      <div class="sizes">
+        <div class="box" style="width:56px;height:56px;border-radius:16px"><div class="icon" data-mono="false" style="width:100%;height:100%"></div></div>
+        <div class="box" style="width:40px;height:40px;border-radius:12px"><div class="icon" data-mono="false" style="width:100%;height:100%"></div></div>
+        <div class="box" style="width:28px;height:28px;border-radius:8px"><div class="icon" data-mono="false" style="width:100%;height:100%"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="stage"><div class="mask circle themed"><div class="icon" data-mono="true"></div></div></div>
+      <h2>Themed monochrome icon (Android 13+)</h2>
+      <div class="sizes">
+        <div class="box" style="width:56px;height:56px;background:#A4CFC9"><div class="icon" data-mono="true" style="width:100%;height:100%"></div></div>
+        <div class="box" style="width:40px;height:40px;background:#A4CFC9"><div class="icon" data-mono="true" style="width:100%;height:100%"></div></div>
+        <div class="box" style="width:28px;height:28px;background:#A4CFC9"><div class="icon" data-mono="true" style="width:100%;height:100%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">Each preview shows only the 72dp launcher-visible viewport of the 108dp adaptive layers (viewBox 18 18 72 72), so the ring fills the mask the same way it will on a home screen.</div>
+
+  <script>
+    const TRI = "M350,672 L350,352 A32,32 0 0,1 395.8,323.1 L729.8,483.1 A32,32 0 0,1 729.8,540.9 L395.8,700.9 A32,32 0 0,0 350,672 Z M452,397 a23,23 0 1,0 0,46 a23,23 0 1,0 0,-46 Z M452,489 a23,23 0 1,0 0,46 a23,23 0 1,0 0,-46 Z M452,581 a23,23 0 1,0 0,46 a23,23 0 1,0 0,-46 Z";
+    let uid = 0;
+    function iconSvg(mono) {
+      const id = ++uid;
+      const defs = mono ? "" : `
+        <radialGradient id="bg${id}" gradientUnits="userSpaceOnUse" cx="54" cy="40" r="78">
+          <stop offset="0" stop-color="#1E304C"/><stop offset="0.55" stop-color="#0F1828"/><stop offset="1" stop-color="#060A12"/>
+        </radialGradient>
+        <linearGradient id="arc${id}" gradientUnits="userSpaceOnUse" x1="360" y1="100" x2="780" y2="900">
+          <stop offset="0" stop-color="#5EEAD4"/><stop offset="0.5" stop-color="#2DD4BF"/><stop offset="1" stop-color="#38BDF8"/>
+        </linearGradient>
+        <linearGradient id="mint${id}" gradientUnits="userSpaceOnUse" x1="360" y1="340" x2="720" y2="660">
+          <stop offset="0" stop-color="#5EEAD4"/><stop offset="0.5" stop-color="#2DD4BF"/><stop offset="1" stop-color="#38BDF8"/>
+        </linearGradient>`;
+      const art = mono ? `
+        <g transform="translate(10.23,10.23) scale(0.0855)">
+          <path d="M512,140 A372,372 0 1,1 158.2,626.9" fill="none" stroke="#0E2A2B" stroke-width="34" stroke-linecap="round"/>
+          <circle cx="800" cy="222" r="24" fill="#0E2A2B"/>
+          <path fill-rule="evenodd" d="${TRI}" fill="#0E2A2B"/>
+        </g>` : `
+        <rect width="108" height="108" fill="url(#bg${id})"/>
+        <g transform="translate(10.23,10.23) scale(0.0855)">
+          <circle cx="512" cy="512" r="372" fill="none" stroke="#153A44" stroke-width="26"/>
+          <path d="M382,352 L382,672 L716,512 Z" fill="#2DD4BF" fill-opacity="0.06" stroke="#2DD4BF" stroke-opacity="0.06" stroke-width="150" stroke-linejoin="round"/>
+          <path d="M382,352 L382,672 L716,512 Z" fill="#2DD4BF" fill-opacity="0.10" stroke="#2DD4BF" stroke-opacity="0.10" stroke-width="96" stroke-linejoin="round"/>
+          <path d="M512,140 A372,372 0 1,1 158.2,626.9" fill="none" stroke="url(#arc${id})" stroke-width="28" stroke-linecap="round"/>
+          <circle cx="800" cy="222" r="20" fill="#FBBF24"/>
+          <path fill-rule="evenodd" d="${TRI}" fill="url(#mint${id})"/>
+        </g>`;
+      return `<svg class="full" viewBox="18 18 72 72" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${art}</svg>`;
+    }
+    document.querySelectorAll(".icon").forEach(el => { el.innerHTML = iconSvg(el.dataset.mono === "true"); });
+  </script>
+</body>
+</html>
