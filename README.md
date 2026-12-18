@@ -1,6 +1,6 @@
 # VPlay
 
-An original, offline Android video player built with Kotlin, Jetpack Compose and
+Android video player built with Kotlin, Jetpack Compose and
 AndroidX Media3 (ExoPlayer). It is inspired by the feature set people expect from
 a modern local player (MX Player style: gesture controls, zoom, speed, subtitles,
 resume, PiP) but contains only original code and open-source libraries. It does not
